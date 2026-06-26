@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Central palette sampled from the game's art assets (gold + purple).
 class JBColors {
@@ -14,9 +13,12 @@ class JBColors {
   static const Color ink = Color(0xFF1A1020);
 }
 
+// Fonts are bundled in assets/fonts/ and declared in pubspec.yaml so the
+// game works fully offline without any network requests.
 class JBText {
   static TextStyle title(double size, {Color color = JBColors.gold}) =>
-      GoogleFonts.cinzelDecorative(
+      TextStyle(
+        fontFamily: 'CinzelDecorative',
         fontSize: size,
         fontWeight: FontWeight.w700,
         color: color,
@@ -24,7 +26,8 @@ class JBText {
       );
 
   static TextStyle heading(double size, {Color color = JBColors.goldLight}) =>
-      GoogleFonts.cinzel(
+      TextStyle(
+        fontFamily: 'Cinzel',
         fontSize: size,
         fontWeight: FontWeight.w700,
         color: color,
@@ -32,7 +35,8 @@ class JBText {
       );
 
   static TextStyle body(double size, {Color color = Colors.white}) =>
-      GoogleFonts.spectral(
+      TextStyle(
+        fontFamily: 'Spectral',
         fontSize: size,
         fontWeight: FontWeight.w500,
         color: color,
@@ -53,10 +57,12 @@ ThemeData buildJesterTheme() {
     ),
   );
   return base.copyWith(
-    textTheme: GoogleFonts.spectralTextTheme(base.textTheme).apply(
-      bodyColor: Colors.white,
-      displayColor: JBColors.gold,
-    ),
+    textTheme: base.textTheme
+        .apply(fontFamily: 'Spectral')
+        .apply(
+          bodyColor: Colors.white,
+          displayColor: JBColors.gold,
+        ),
   );
 }
 
@@ -64,11 +70,19 @@ ThemeData buildJesterTheme() {
 class JBAssets {
   static const String dir = 'assets/';
   static const String logo = '${dir}logo.webp';
-  static const String icon = '${dir}icon.png';
+  static const String icon = '${dir}icon2.png';
   static const String background = '${dir}bg.webp';
   static const String cardBack = '${dir}card_back.webp';
   static const String loadingVertical = '${dir}Vertical_LoadingScreen.webp';
   static const String loadingHorizontal = '${dir}Horizontal_LoadingScreen.webp';
+
+  // Gray-flow custom screens — orientation-aware backgrounds.
+  static const String nowifiVertical = '${dir}Vertical_Nowifi_Screen.webp';
+  static const String nowifiHorizontal = '${dir}Horizontal_Nowifi_Screen.webp';
+  static const String pushPromoVertical =
+      '${dir}Vertical_Notifications_Screen.webp';
+  static const String pushPromoHorizontal =
+      '${dir}Horizontal_Notifications_Screen.webp';
 
   /// All face illustrations available for the memory deck.
   static const List<String> faces = [

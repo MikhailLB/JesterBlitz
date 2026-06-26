@@ -1,4 +1,4 @@
-package com.chaosjest.jester_blitz
+package com.chaosjest.jesterblitz
 
 import io.flutter.embedding.android.FlutterActivity
 

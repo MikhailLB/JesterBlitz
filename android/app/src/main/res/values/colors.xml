@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#341840</color>
+    <color name="ic_launcher_background">#1F0F2E</color>
+    <!-- Used by launch_background.xml as the very first frame the OS
+         renders before Flutter starts drawing. Matches JBColors.bgDeep. -->
+    <color name="launch_bg">#1F0F2E</color>
 </resources>
