@@ -163,13 +163,17 @@ class _BootStageState extends State<BootStage>
   Future<void> _firstLaunchFlow() async {
     final reachable = await widget.netSensor.isReachable();
     if (!reachable) {
-      // No network on first launch — launch the game immediately so the
-      // user is never blocked. We intentionally do NOT persist the mode as
-      // arena: next launch with internet will still run the full attribution
-      // flow and may route the user into the portal.
+      // No network on the VERY FIRST launch — we cannot yet run attribution,
+      // so we don't know whether this user belongs in the portal (gray) or
+      // the game (white). Routing to the game now would wrongly strand an
+      // onelink user in white; the moment they get internet the next launch
+      // would flip them to gray, which looks broken. Instead we hold on the
+      // No-Wifi screen and re-run this exact flow on Retry. The mode stays
+      // `unsettled`, so once the network is back the full attribution check
+      // decides the destination.
       await _completeBar();
       if (!mounted) return;
-      await _goToMenu();
+      await _showOffline();
       return;
     }
 
@@ -361,6 +365,13 @@ class _BootStageState extends State<BootStage>
                 ),
               ),
               SafeArea(
+                // In landscape the loading elements must sit at the
+                // physical horizontal centre of the screen, not shifted
+                // inward by the notch safe-area. Vertical safe-area is
+                // kept so the bar doesn't hide under the status bar in
+                // portrait.
+                left: false,
+                right: false,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: isPortrait ? 32 : 80,

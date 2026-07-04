@@ -283,6 +283,13 @@ class _PortalStageState extends State<PortalStage>
   window.__jbSiteAreaWiper = true;
 
   var STYLE_ID = '__jbSiteAreaCss';
+  // IMPORTANT: only neutralise the safe-area CSS custom properties so that
+  // sites relying on env(safe-area-inset-*) don't leave a coloured band at
+  // the top. We must NOT touch padding/margin on html/body/#app/#root — those
+  // hold the site's OWN layout (columns, gutters). Zeroing them collapses the
+  // page against the screen edge. padding-top is stripped ONLY from known
+  // service wrappers (.app-header etc.), never from structural containers,
+  // and left/right/margin are never modified.
   var CSS = [
     ':root{',
       '--safe-area-inset-top:0px!important;',
@@ -294,11 +301,8 @@ class _PortalStageState extends State<PortalStage>
       '--safe-top:0px!important;--safe-right:0px!important;',
       '--safe-bottom:0px!important;--safe-left:0px!important;',
     '}',
-    'html,body,#__nuxt,#__layout,#app,#root,',
-    '.gameview-mobile-header{',
+    '.gameview-mobile-header,.app-header{',
       'padding-top:0!important;',
-      'padding-left:0!important;',
-      'padding-right:0!important;',
       'margin-top:0!important;',
     '}'
   ].join('');
